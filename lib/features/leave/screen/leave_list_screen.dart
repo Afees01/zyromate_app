@@ -271,21 +271,6 @@ class _LeaveListScreenState extends State<LeaveListScreen> {
                             },
                           ),
               ),
-
-              // ── Home indicator ──
-              Padding(
-                padding: const EdgeInsets.only(bottom: 20),
-                child: Center(
-                  child: Container(
-                    width: 120,
-                    height: 4,
-                    decoration: BoxDecoration(
-                      color: Colors.black87,
-                      borderRadius: BorderRadius.circular(2),
-                    ),
-                  ),
-                ),
-              ),
             ],
           );
         },
@@ -318,6 +303,3 @@ class _LeaveListScreenState extends State<LeaveListScreen> {
     }
   }
 }
-
-
-

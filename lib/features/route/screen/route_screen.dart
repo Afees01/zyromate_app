@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:zyromate_app/core/theme/app_colors.dart';
+import 'package:zyromate_app/core/widgets/app_widgets.dart';
 import '../../../core/api/api_client.dart';
 import '../../../core/api/api_constants.dart';
 
@@ -161,7 +162,7 @@ class _RouteScreenState extends State<RouteScreen> {
                           final markedOut =
                               route?['marked_out']?.toString() ?? '';
 
-                          return _RouteRow(
+                          return RouteRow(
                             name: name,
                             markedIn: markedIn,
                             markedOut: markedOut,
@@ -191,79 +192,4 @@ class _RouteScreenState extends State<RouteScreen> {
 }
 
 // ── Single Route Row ──
-class _RouteRow extends StatelessWidget {
-  final String name;
-  final String markedIn;
-  final String markedOut;
 
-  const _RouteRow({
-    required this.name,
-    required this.markedIn,
-    required this.markedOut,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(12),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.04),
-            blurRadius: 8,
-            offset: const Offset(0, 3),
-          ),
-        ],
-      ),
-      child: SizedBox(
-        height: 70,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            // Avatar circle
-            CircleAvatar(
-              radius: 18,
-              backgroundColor: Colors.grey.shade200,
-              child: Icon(
-                Icons.person_outline,
-                size: 20,
-                color: Colors.grey.shade600,
-              ),
-            ),
-            const SizedBox(width: 12),
-
-            // Name + activity
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    name,
-                    style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.black87,
-                    ),
-                  ),
-                  const SizedBox(height: 3),
-                  Text(
-                    "$markedIn  |  $markedOut",
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Colors.grey.shade500,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}

@@ -413,6 +413,84 @@ class LeaveCard extends StatelessWidget {
   }
 }
 
+
+class RouteRow extends StatelessWidget {
+  final String name;
+  final String markedIn;
+  final String markedOut;
+
+  const RouteRow({
+    required this.name,
+    required this.markedIn,
+    required this.markedOut,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.04),
+            blurRadius: 8,
+            offset: const Offset(0, 3),
+          ),
+        ],
+      ),
+      child: SizedBox(
+        height: 70,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            // Avatar circle
+            CircleAvatar(
+              radius: 18,
+              backgroundColor: Colors.grey.shade200,
+              child: Icon(
+                Icons.person_outline,
+                size: 20,
+                color: Colors.grey.shade600,
+              ),
+            ),
+            const SizedBox(width: 12),
+
+            // Name + activity
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    name,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.black87,
+                    ),
+                  ),
+                  const SizedBox(height: 3),
+                  Text(
+                    "$markedIn  |  $markedOut",
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: Colors.grey.shade500,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class MonthPickerDialog extends StatelessWidget {
   final List<String> months;
   final String selected;

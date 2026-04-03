@@ -316,18 +316,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             markOut: item.markOutTime?.toString() ?? '--',
                             icon: item.icon,
                           )),
-
-                    const SizedBox(height: 20),
-                    Center(
-                      child: Container(
-                        width: 120,
-                        height: 4,
-                        decoration: BoxDecoration(
-                          color: Colors.black87,
-                          borderRadius: BorderRadius.circular(2),
-                        ),
-                      ),
-                    ),
                     const SizedBox(height: 12),
                   ],
                 );
