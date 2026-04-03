@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:zyromate_app/core/api/api_client.dart';
 import 'package:zyromate_app/core/api/api_constants.dart';
 
+import '../model/attendance_status_model.dart';
 import 'attendance_event.dart';
 import 'attendance_state.dart';
 
@@ -14,13 +15,13 @@ class AttendanceBloc extends Bloc<AttendanceEvent, AttendanceState> {
       emit(AttendanceLoading());
 
       try {
-        final response = await apiClient.dio.get(
+        final response = await apiClient.get(
           ApiConstants.attendanceStatus,
         );
 
-        final status = response.data["status"] ?? "Not Marked";
-
-        emit(AttendanceLoaded(status));
+        final attendanceResponse =
+            AttendanceStatusResponse.fromJson(response.data);
+        emit(AttendanceLoaded(attendanceResponse.attendance));
       } catch (e) {
         emit(AttendanceError("Failed to load status"));
       }

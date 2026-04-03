@@ -4,9 +4,8 @@ class LoginEvent extends AuthEvent {
   final String mobile;
   final String password;
 
-  LoginEvent(this.mobile, this.password);
+  LoginEvent({required this.mobile, required this.password});
 }
-
 
 class RegisterEvent extends AuthEvent {
   final String firstName;
@@ -15,6 +14,9 @@ class RegisterEvent extends AuthEvent {
   final String password;
   final String mobile;
   final String address;
+  final String dob;
+  final String doj;
+  final String location;
 
   RegisterEvent({
     required this.firstName,
@@ -23,5 +25,10 @@ class RegisterEvent extends AuthEvent {
     required this.password,
     required this.mobile,
     required this.address,
+    required this.dob,
+    required this.doj,
+    required this.location,
   });
 }
+
+class AuthReset extends AuthEvent {}

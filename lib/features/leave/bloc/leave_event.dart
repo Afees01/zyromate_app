@@ -18,6 +18,7 @@ class ApplyLeaveEvent extends LeaveEvent {
 
 class GetLeavesEvent extends LeaveEvent {
   final String filter;
+  final String month;
 
-  GetLeavesEvent(this.filter);
+  GetLeavesEvent({required this.filter, required this.month});
 }

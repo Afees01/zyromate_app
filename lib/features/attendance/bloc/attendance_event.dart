@@ -3,7 +3,7 @@ abstract class AttendanceEvent {}
 class GetAttendanceStatus extends AttendanceEvent {}
 
 class MarkAttendance extends AttendanceEvent {
-  final String status;
+  final int status;
 
-  MarkAttendance(this.status);
+  MarkAttendance({required this.status});
 }

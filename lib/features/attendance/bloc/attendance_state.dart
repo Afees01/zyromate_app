@@ -1,3 +1,5 @@
+import '../model/attendance_status_model.dart';
+
 abstract class AttendanceState {}
 
 class AttendanceInitial extends AttendanceState {}
@@ -5,9 +7,9 @@ class AttendanceInitial extends AttendanceState {}
 class AttendanceLoading extends AttendanceState {}
 
 class AttendanceLoaded extends AttendanceState {
-  final String status;
+  final AttendanceData attendanceData;
 
-  AttendanceLoaded(this.status);
+  AttendanceLoaded(this.attendanceData);
 }
 
 class AttendanceSuccess extends AttendanceState {}

@@ -42,11 +42,26 @@ class LeaveBloc extends Bloc<LeaveEvent, LeaveState> {
           {
             "employee_id": 1,
             "leave_type": event.filter,
-            "month": "08",
+            "month": event.month,
           },
         );
 
-        emit(LeaveLoaded(response.data ?? []));
+        var leavesData = response.data;
+
+        if (leavesData is Map &&
+            leavesData.containsKey('sales_executive_leaves')) {
+          leavesData = leavesData['sales_executive_leaves'];
+        } else if (leavesData is Map && leavesData.containsKey('data')) {
+          leavesData = leavesData['data'];
+        } else if (leavesData is Map && leavesData.containsKey('leaves')) {
+          leavesData = leavesData['leaves'];
+        }
+
+        if (leavesData is! List) {
+          leavesData = [];
+        }
+
+        emit(LeaveLoaded(leavesData));
       } catch (e) {
         emit(LeaveError("Failed to load leaves"));
       }

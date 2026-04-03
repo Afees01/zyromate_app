@@ -3,6 +3,7 @@ import '../../../core/api/api_client.dart';
 import '../../../core/api/api_constants.dart';
 import '../../../core/storage/local_storage.dart';
 
+import '../model/register_request.dart';
 import 'auth_event.dart';
 import 'auth_state.dart';
 
@@ -23,13 +24,33 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         );
 
         if (response.statusCode == 200) {
+          final token = response.data['token'];
+          if (token != null) {
+            await LocalStorage.saveToken(token);
+            apiClient.setToken(token);
+          }
+
+          final userJson = response.data['user'] ?? response.data;
+          final user = RegisterRequest(
+            firstName: userJson['first_name'] ?? '',
+            lastName: userJson['last_name'] ?? '',
+            email: userJson['email'] ?? '',
+            password: '',
+            address: userJson['address'] ?? '',
+            dob: userJson['dob'] ?? '',
+            mobileNumber: userJson['mobile_number'] ?? '',
+            doj: userJson['doj'] ?? '',
+            location: userJson['location'] ?? '',
+          );
+
           await LocalStorage.saveLogin(true);
-          emit(AuthSuccess());
+          await LocalStorage.saveUserProfile(user);
+          emit(LoginSuccess(user: user));
         } else {
           emit(AuthFailure("Invalid credentials"));
         }
       } catch (e) {
-        emit(AuthFailure("Something went wrong"));
+        emit(AuthFailure("Invalid credentials"));
       }
     });
 
@@ -37,29 +58,37 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       emit(AuthLoading());
 
       try {
+        final registerRequest = RegisterRequest.fromEvent(event);
         final response = await apiClient.post(
-          "/register",
-          {
-            "first_name": event.firstName,
-            "last_name": event.lastName,
-            "email": event.email,
-            "password": event.password,
-            "address": event.address,
-            "dob": "2000-01-01",
-            "mobile_number": event.mobile,
-            "doj": "2024-01-01",
-            "location": "India"
-          },
+          ApiConstants.register,
+          registerRequest.toJson(),
         );
 
-        if (response.statusCode == 200) {
-          emit(AuthSuccess());
+        if (response.statusCode == 201) {
+          final user = RegisterRequest(
+            firstName: event.firstName,
+            lastName: event.lastName,
+            email: event.email,
+            password: event.password,
+            address: event.address,
+            dob: event.dob,
+            mobileNumber: event.mobile,
+            doj: event.doj,
+            location: event.location,
+          );
+          await LocalStorage.saveUserProfile(user);
+
+          emit(RegisterSuccess(user: user));
         } else {
           emit(AuthFailure("Registration failed"));
         }
       } catch (e) {
-        emit(AuthFailure("Something went wrong"));
+        emit(AuthFailure("Registration failed"));
       }
+    });
+
+    on<AuthReset>((event, emit) {
+      emit(AuthInitial());
     });
   }
 }

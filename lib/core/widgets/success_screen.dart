@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:zyromate_app/core/theme/app_colors.dart';
 
 class SuccessScreen extends StatelessWidget {
   final String title;
@@ -19,7 +20,7 @@ class SuccessScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: AppColors.white,
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(24.0),
@@ -74,8 +75,8 @@ class SuccessScreen extends StatelessWidget {
                   onPressed: onPressed,
                   child: Text(
                     buttonText,
-                    style: const TextStyle(
-                      color: Colors.white,
+                    style:  TextStyle(
+                      color: AppColors.white,
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                     ),
